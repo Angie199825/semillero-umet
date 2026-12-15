@@ -195,6 +195,18 @@ nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 
 .visor { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:9999; align-items:center; justify-content:center; cursor:zoom-out; }
 .visor.abierto { display:flex; }
 .visor img { max-width:90vw; max-height:85vh; border-radius:12px; background:#fff; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+ /* Logo UMET con fondo blanco */
+.nav-logo {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+  border-radius: 0;
+}
+.footer-brand img {
+  filter: invert(1) hue-rotate(180deg);
+  background: none;
+  padding: 0;
+  border-radius: 6px;
+}
 </style>
 </head>
 <body>
