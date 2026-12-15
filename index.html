@@ -180,6 +180,21 @@
     .contacto-bar{padding:26px 22px;}
     footer{padding:28px 20px;}
   }
+ /* ── Barra superior clara para que se vea el logo UMET ── */
+nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 10px rgba(0,79,74,.12); }
+.nav-logo { height:44px; border-radius:6px; }
+.nav-links a { color:var(--umet-deep); font-weight:600; }
+.nav-links a:hover { color:var(--umet-dark); }
+
+/* Logo UMET del pie de página (también se perdía en el fondo oscuro) */
+.footer-brand img { background:#fff; padding:6px 10px; border-radius:8px; height:40px !important; }
+
+/* ── Ventana emergente del logo del semillero ── */
+.hero-logo { cursor:zoom-in; transition:transform .25s; }
+.hero-logo:hover { transform:scale(1.04); }
+.visor { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:9999; align-items:center; justify-content:center; cursor:zoom-out; }
+.visor.abierto { display:flex; }
+.visor img { max-width:90vw; max-height:85vh; border-radius:12px; background:#fff; box-shadow:0 20px 60px rgba(0,0,0,.6); }
 </style>
 </head>
 <body>
@@ -742,6 +757,25 @@
     if (e.key === 'ArrowLeft') changeImg(-1);
     if (e.key === 'ArrowRight') changeImg(1);
   });
+ </script>
+ <!-- VISOR DEL LOGO -->
+<div id="visorLogo" class="visor">
+  <img id="visorLogoImg" alt="Logo del semillero SISICC-FSCF">
+</div>
+<script>
+  (function () {
+    var logo = document.querySelector('.hero-logo');
+    var visor = document.getElementById('visorLogo');
+    if (!logo || !visor) return;
+    logo.addEventListener('click', function () {
+      document.getElementById('visorLogoImg').src = logo.src;
+      visor.classList.add('abierto');
+    });
+    visor.addEventListener('click', function () { visor.classList.remove('abierto'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') visor.classList.remove('abierto');
+    });
+  })();
 </script>
 </body>
 </html>
