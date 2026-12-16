@@ -1003,6 +1003,13 @@ nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 
     document.querySelectorAll('.nav-links a').forEach(function (a) {
       a.classList.toggle('activa', a.getAttribute('href') === '#' + nombre);
     });
+    var cajaMain = document.querySelector('main');
+    if (cajaMain) {
+      var hayVisible = Array.prototype.some.call(cajaMain.children, function (c) {
+        return c.style.display !== 'none';
+      });
+      cajaMain.style.display = hayVisible ? '' : 'none';
+    }
     if (desplazar) {
       var primero = document.getElementById(pestanas[nombre][0]);
       if (primero) {
