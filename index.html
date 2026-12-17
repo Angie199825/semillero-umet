@@ -1263,10 +1263,9 @@ nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 
   mostrar(location.hash.replace('#', '') || 'quienes', false);
 })();
 </script>
- <script>
+<script>
 (function () {
   var extensiones = ['png', 'jpeg', 'jpg'];
-  var nombres = { '058CICAS': 'conexum-diploma' };
 
   function buscarImagen(base, i, alExistir) {
     if (i >= extensiones.length) return;
@@ -1277,14 +1276,14 @@ nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 
     img.src = ruta;
   }
 
-  function agregarBoton(tarjeta, ruta) {
+  function agregarBoton(tarjeta, ruta, texto) {
     var pie = tarjeta.querySelector('.card-footer');
-    if (!pie || pie.querySelector('.ver-diploma')) return;
+    if (!pie) return;
     var boton = document.createElement('a');
     boton.href = '#';
     boton.className = 'tag tag-pitch ver-diploma';
     boton.style.textDecoration = 'none';
-    boton.textContent = 'VER DIPLOMA';
+    boton.textContent = texto;
     boton.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -1294,13 +1293,29 @@ nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 
     pie.appendChild(boton);
   }
 
+  function diplomasDe(texto) {
+    if (texto.indexOf('Conversatorio Internacional de Estudiantes') !== -1) {
+      return [{ archivo: 'diploma-conversatorio', texto: 'DIPLOMA' }];
+    }
+    var codigo = texto.trim().split(/\s/)[0];
+    if (!/^[A-Z0-9]{6,8}$/.test(codigo)) return [];
+    if (codigo === '058CICAS') {
+      return [
+        { archivo: 'diploma-058CICAS', texto: 'DIPLOMA DE PONENTE' },
+        { archivo: 'conexum-diploma', texto: 'MENCIÓN HONORÍFICA' }
+      ];
+    }
+    return [{ archivo: 'diploma-' + codigo, texto: 'VER DIPLOMA' }];
+  }
+
   document.querySelectorAll('#conexum .card, #cies .card').forEach(function (tarjeta) {
     var etiqueta = tarjeta.querySelector('.linea-badge');
     if (!etiqueta) return;
-    var codigo = etiqueta.textContent.trim().split(/\s/)[0];
-    if (!/^[A-Z0-9]{6,8}$/.test(codigo)) return;
-    var base = nombres[codigo] || ('diploma-' + codigo);
-    buscarImagen(base, 0, function (ruta) { agregarBoton(tarjeta, ruta); });
+    diplomasDe(etiqueta.textContent).forEach(function (d) {
+      buscarImagen(d.archivo, 0, function (ruta) {
+        agregarBoton(tarjeta, ruta, d.texto);
+      });
+    });
   });
 })();
 </script>
