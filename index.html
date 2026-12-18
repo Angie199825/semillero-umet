@@ -1057,6 +1057,41 @@ nav { background:#e0f5f4; border-bottom:3px solid var(--umet); box-shadow:0 2px 
       </div>
     </div>
 
+    <!-- GALERÍA NAVIDAD -->
+    <div id="navidad-bloque" style="display:none;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--umet-deep);margin-bottom:16px;">🎄 Galería: Navidad con los adultos mayores</h3>
+      <div class="gallery-grid" id="navidad-galeria"></div>
+    </div>
+    <script>
+    (function () {
+      var maximo = 20, exts = ['jpeg', 'jpg', 'png'];
+      var bloque = document.getElementById('navidad-bloque');
+      var caja = document.getElementById('navidad-galeria');
+      function probar(n, i) {
+        if (i >= exts.length) return;
+        var ruta = 'images/navidad' + n + '.' + exts[i];
+        var img = new Image();
+        img.onload = function () {
+          var item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.style.order = n;
+          img.alt = 'Navidad con los adultos mayores ' + n;
+          img.loading = 'lazy';
+          item.appendChild(img);
+          item.addEventListener('click', function () {
+            document.getElementById('visorLogoImg').src = ruta;
+            document.getElementById('visorLogo').classList.add('abierto');
+          });
+          caja.appendChild(item);
+          bloque.style.display = '';
+        };
+        img.onerror = function () { probar(n, i + 1); };
+        img.src = ruta;
+      }
+      for (var n = 1; n <= maximo; n++) probar(n, 0);
+    })();
+    </script>
+
     <!-- GALERÍA -->
     <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--umet-deep);margin-bottom:16px;">📸 Galería de Fotos</h3>
     <div class="gallery-grid" id="gallery">
